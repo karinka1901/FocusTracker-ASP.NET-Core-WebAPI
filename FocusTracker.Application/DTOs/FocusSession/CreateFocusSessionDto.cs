@@ -1,0 +1,14 @@
+﻿using FocusTracker.Domain;
+using System.ComponentModel.DataAnnotations;
+
+namespace FocusTracker.Application.DTOs.FocusSession;
+
+public class CreateFocusSessionDto
+{
+    [Required]
+    [Range(1, 180)]
+    public int DurationMinutes { get; set; }
+
+    public int? TaskItemId { get; set; }
+
+}

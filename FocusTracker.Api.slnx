@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="FocusTracker.Api/FocusTracker.Api.csproj" />
+  <Project Path="FocusTracker.Application/FocusTracker.Application.csproj" />
+  <Project Path="FocusTracker.Common/FocusTracker.Common.csproj" />
+  <Project Path="FocusTracker.Domain/FocusTracker.Domain.csproj" />
+</Solution>

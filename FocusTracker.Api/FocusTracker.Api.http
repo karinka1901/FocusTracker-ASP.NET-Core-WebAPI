@@ -1,0 +1,79 @@
+@FocusTracker.Api_HostAddress = https://localhost:7298
+@userId = 1
+@taskId = 1
+@userToken = 
+PUT {{FocusTracker.Api_HostAddress}}/api/taskitems/{{userId}}
+Content-Type: application/json
+
+{
+  "Title": "Hello",
+  "Description": "New task",
+  "Status": "0"
+}
+
+###
+
+GET {{FocusTracker.Api_HostAddress}}/api/taskitems/{{userId}}/tasks
+Authorization: Bearer {{userToken}}
+###
+
+GET {{FocusTracker.Api_HostAddress}}/api/taskitems/{{userId}}/{{taskId}}
+
+###
+
+POST {{FocusTracker.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "",
+  "password": "",
+  "DisplayName": "",
+  "Role": "User"
+ 
+}
+
+###
+
+POST {{FocusTracker.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+   "email": "",
+  "password": ""
+}
+
+###
+
+GET {{FocusTracker.Api_HostAddress}}/api/taskitems/tasks
+Authorization: Bearer {{userToken}}
+###
+###
+
+GET {{FocusTracker.Api_HostAddress}}/api/taskitems/{{taskId}}
+Authorization: Bearer {{userToken}}
+###
+
+POST {{FocusTracker.Api_HostAddress}}/api/TaskItems
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "title": "Task2",
+  "description": "New task2"
+}
+
+
+###
+
+PUT {{FocusTracker.Api_HostAddress}}/api/TaskItems/{{taskId}}
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "id": {{taskId}},
+  "title": "Task3",
+  "description": "New task3",
+  "status": 1
+}
+
+###

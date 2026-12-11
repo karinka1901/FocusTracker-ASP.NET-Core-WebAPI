@@ -1,0 +1,96 @@
+using FocusTracker.Application.Contracts;
+using FocusTracker.Application.MappingProfile;
+using FocusTracker.Application.Services;
+using FocusTracker.Common.Options;
+using FocusTracker.Domain;
+using FocusTracker.Domain.Data;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+using System.Text.Json.Serialization;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Get database connection string
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+
+// Add services to the container.
+// Register EF Core
+builder.Services.AddDbContextPool<FocusTrackerDbContext>(options =>
+{
+    options.UseSqlServer(connectionString);
+
+    if (builder.Environment.IsDevelopment())
+    {
+        options.EnableSensitiveDataLogging();
+        options.EnableDetailedErrors();
+    }
+    //options.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
+});
+
+
+// Register ASP.NET Core Identity
+builder.Services
+    .AddIdentityApiEndpoints<ApplicationUser>()
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<FocusTrackerDbContext>();
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddControllers().AddJsonOptions(options =>
+        options.JsonSerializerOptions.Converters.Add(
+            new JsonStringEnumConverter())); 
+
+builder.Services.AddOpenApi();
+
+builder.Services.AddAutoMapper(cfg => { }, typeof(TaskItemMappingProfile).Assembly);
+builder.Services.AddAutoMapper(cfg => { }, typeof(FocusSessionMappingProfile).Assembly);
+
+#region register services
+builder.Services.AddScoped<ITaskItemService, TaskItemService>();
+builder.Services.AddScoped<IUserService, UserService>();
+#endregion
+
+#region Auth
+builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
+var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>() ?? new JwtSettings();
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+}).
+AddJwtBearer(options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        ValidIssuer = jwtSettings.Issuer, //in settings.json
+        ValidAudience = jwtSettings.Audience,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Key ?? string.Empty)),
+        ClockSkew = TimeSpan.Zero //Default is 5
+    };
+});
+builder.Services.AddAuthorization();
+#endregion
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+app.UseHttpsRedirection();
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
