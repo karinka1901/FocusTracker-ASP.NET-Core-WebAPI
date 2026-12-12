@@ -1,5 +1,4 @@
-﻿using FocusTracker.Common.Enums;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace FocusTracker.Application.DTOs.TaskItem;
 

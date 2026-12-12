@@ -2,7 +2,6 @@ using FocusTracker.Application.Contracts;
 using FocusTracker.Application.MappingProfile;
 using FocusTracker.Application.Services;
 using FocusTracker.Common.Options;
-using FocusTracker.Domain;
 using FocusTracker.Domain.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -51,6 +50,7 @@ builder.Services.AddAutoMapper(cfg => { }, typeof(FocusSessionMappingProfile).As
 #region register services
 builder.Services.AddScoped<ITaskItemService, TaskItemService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IFocusSessionService, FocusSessionService>();
 #endregion
 
 #region Auth

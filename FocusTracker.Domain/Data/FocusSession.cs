@@ -1,4 +1,6 @@
-﻿namespace FocusTracker.Domain.Data;
+﻿using FocusTracker.Common.Enums;
+
+namespace FocusTracker.Domain.Data;
 
 public class FocusSession
 {
@@ -9,11 +11,9 @@ public class FocusSession
 
     public DateTime StartedAt { get; set; } = DateTime.UtcNow;
     public DateTime? EndedAt { get; set; }
-    public int DurationMinutes { get; set; }
+    public int PlannedDurationMinutes { get; set; }
+    public TimeSpan? ActualDuration { get; set; }
+    public SessionStatusEnum Status { get; set; } = SessionStatusEnum.Active;
 
-    public bool IsCompleted { get; set; }
-
-    public int? TaskItemId { get; set; }
-    public TaskItem? TaskItem { get; set; }
 
 }

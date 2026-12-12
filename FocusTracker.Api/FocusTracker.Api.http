@@ -2,6 +2,7 @@
 @userId = 1
 @taskId = 1
 @userToken = 
+###
 PUT {{FocusTracker.Api_HostAddress}}/api/taskitems/{{userId}}
 Content-Type: application/json
 
@@ -25,11 +26,6 @@ POST {{FocusTracker.Api_HostAddress}}/api/auth/register
 Content-Type: application/json
 
 {
-  "email": "",
-  "password": "",
-  "DisplayName": "",
-  "Role": "User"
- 
 }
 
 ###
@@ -38,8 +34,7 @@ POST {{FocusTracker.Api_HostAddress}}/api/auth/login
 Content-Type: application/json
 
 {
-   "email": "",
-  "password": ""
+
 }
 
 ###
@@ -58,22 +53,51 @@ Content-Type: application/json
 Authorization: Bearer {{userToken}}
 
 {
-  "title": "Task2",
+  "title": "NEW TASK",
   "description": "New task2"
 }
 
 
 ###
 
-PUT {{FocusTracker.Api_HostAddress}}/api/TaskItems/{{taskId}}
+PUT {{FocusTracker.Api_HostAddress}}/api/TaskItems/1008
 Content-Type: application/json
 Authorization: Bearer {{userToken}}
 
 {
-  "id": {{taskId}},
-  "title": "Task3",
-  "description": "New task3",
-  "status": 1
+  "id": 1008,
+  "title": "Task1",
+  "description": "New task1",
+  "status": "Completed"
+}
+
+###
+
+POST {{FocusTracker.Api_HostAddress}}/api/focussession
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+{
+  "plannedDurationMinutes": 25
+}
+###
+
+GET {{FocusTracker.Api_HostAddress}}/api/focussession
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+###
+
+###
+DELETE {{FocusTracker.Api_HostAddress}}/api/focussession
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+###
+PATCH {{FocusTracker.Api_HostAddress}}/api/TaskItems/2002/status
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "status": "Completed"
 }
 
 ###

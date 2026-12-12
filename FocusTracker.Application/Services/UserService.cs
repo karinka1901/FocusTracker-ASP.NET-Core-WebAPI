@@ -3,7 +3,6 @@ using FocusTracker.Application.DTOs.Auth;
 using FocusTracker.Common.Constants;
 using FocusTracker.Common.Options;
 using FocusTracker.Common.Results;
-using FocusTracker.Domain;
 using FocusTracker.Domain.Data;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;

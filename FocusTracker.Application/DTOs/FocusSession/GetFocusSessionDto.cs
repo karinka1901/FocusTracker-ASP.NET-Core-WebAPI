@@ -1,10 +1,13 @@
-﻿namespace FocusTracker.Application.DTOs.FocusSession;
+﻿using FocusTracker.Common.Enums;
+
+namespace FocusTracker.Application.DTOs.FocusSession;
 
 public record GetFocusSessionDto(
     int Id,
-    int? TaskItemId,
+    //int? TaskItemId,
     DateTime StartedAt,
     DateTime? EndedAt,
-    int DurationMinutes,
-    bool IsCompleted
+    int PlannedDurationMinutes,
+    TimeSpan? ActualDuration,
+    SessionStatusEnum Status
 );

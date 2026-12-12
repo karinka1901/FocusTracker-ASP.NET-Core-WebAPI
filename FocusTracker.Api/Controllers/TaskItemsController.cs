@@ -4,6 +4,7 @@ using FocusTracker.Common.Results;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using static Microsoft.Data.SqlClient.Internal.SqlClientEventSource;
 
 namespace FocusTracker.Api.Controllers
 {
@@ -37,7 +38,7 @@ namespace FocusTracker.Api.Controllers
         }
 
         [HttpPut("{taskId:int}")]
-        public async Task<ActionResult> UpdateTask([FromRoute] int taskId, [FromBody] UpdateTaskDto dto)
+        public async Task<ActionResult> PutTask([FromRoute] int taskId, [FromBody] UpdateTaskDto dto)
         {
             var result = await taskItemService.UpdateTaskAsync(taskId, dto);
             return ToActionResult(result);
@@ -47,6 +48,14 @@ namespace FocusTracker.Api.Controllers
         public async Task<ActionResult> DeleteTask(int taskId)
         {
             var result = await taskItemService.DeleteTaskAsync(taskId);
+            return ToActionResult(result);
+        }
+
+        [HttpPatch("{taskId:int}/status")]
+        public async Task<ActionResult> UpdateTaskStatus([FromRoute] int taskId, [FromBody]UpdateTaskStatusDto dto)
+        {
+            var result = await taskItemService.UpdateTaskStatusAsync(taskId, dto);
+
             return ToActionResult(result);
         }
 

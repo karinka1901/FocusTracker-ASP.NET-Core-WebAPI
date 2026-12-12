@@ -16,7 +16,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261211120125_RolesSeed";
+    public override string LastMigrationId => "20261212102620_UpdatedItemTask";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -27,7 +27,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-        modelBuilder.Entity("FocusTracker.Domain.ApplicationUser", b =>
+        modelBuilder.Entity("FocusTracker.Domain.Data.ApplicationUser", b =>
             {
                 b.Property<string>("Id")
                     .HasColumnType("nvarchar(450)");
@@ -106,19 +106,19 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
 
-                b.Property<int>("DurationMinutes")
-                    .HasColumnType("int");
+                b.Property<TimeSpan?>("ActualDuration")
+                    .HasColumnType("time");
 
                 b.Property<DateTime?>("EndedAt")
                     .HasColumnType("datetime2");
 
-                b.Property<bool>("IsCompleted")
-                    .HasColumnType("bit");
+                b.Property<int>("PlannedDurationMinutes")
+                    .HasColumnType("int");
 
                 b.Property<DateTime>("StartedAt")
                     .HasColumnType("datetime2");
 
-                b.Property<int?>("TaskItemId")
+                b.Property<int>("Status")
                     .HasColumnType("int");
 
                 b.Property<string>("UserId")
@@ -126,8 +126,6 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(450)");
 
                 b.HasKey("Id");
-
-                b.HasIndex("TaskItemId");
 
                 b.HasIndex("UserId");
 
@@ -147,9 +145,6 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Description")
                     .HasColumnType("nvarchar(max)");
-
-                b.Property<bool>("IsCompleted")
-                    .HasColumnType("bit");
 
                 b.Property<int>("Status")
                     .HasColumnType("int");
@@ -351,24 +346,18 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("FocusTracker.Domain.Data.FocusSession", b =>
             {
-                b.HasOne("FocusTracker.Domain.Data.TaskItem", "TaskItem")
-                    .WithMany()
-                    .HasForeignKey("TaskItemId");
-
-                b.HasOne("FocusTracker.Domain.ApplicationUser", "User")
+                b.HasOne("FocusTracker.Domain.Data.ApplicationUser", "User")
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
-
-                b.Navigation("TaskItem");
 
                 b.Navigation("User");
             });
 
         modelBuilder.Entity("FocusTracker.Domain.Data.TaskItem", b =>
             {
-                b.HasOne("FocusTracker.Domain.ApplicationUser", "User")
+                b.HasOne("FocusTracker.Domain.Data.ApplicationUser", "User")
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -379,7 +368,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("FocusTracker.Domain.Data.UserProgress", b =>
             {
-                b.HasOne("FocusTracker.Domain.ApplicationUser", "User")
+                b.HasOne("FocusTracker.Domain.Data.ApplicationUser", "User")
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -399,7 +388,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
             {
-                b.HasOne("FocusTracker.Domain.ApplicationUser", null)
+                b.HasOne("FocusTracker.Domain.Data.ApplicationUser", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -408,7 +397,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
             {
-                b.HasOne("FocusTracker.Domain.ApplicationUser", null)
+                b.HasOne("FocusTracker.Domain.Data.ApplicationUser", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -423,7 +412,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.HasOne("FocusTracker.Domain.ApplicationUser", null)
+                b.HasOne("FocusTracker.Domain.Data.ApplicationUser", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -432,7 +421,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
             {
-                b.HasOne("FocusTracker.Domain.ApplicationUser", null)
+                b.HasOne("FocusTracker.Domain.Data.ApplicationUser", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)

@@ -18,8 +18,7 @@ public class TaskItemMappingProfile : Profile
             .ForMember(dest => dest.Id, opt => opt.Ignore())
             .ForMember(dest => dest.UserId, opt => opt.Ignore())
             .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
-            .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore())
-            .ForMember(dest => dest.IsCompleted, opt => opt.Ignore());
+            .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
     }
 }
 
@@ -32,6 +31,8 @@ public class FocusSessionMappingProfile : Profile
 
         CreateMap<FocusSession, GetFocusSessionDto>();
         CreateMap<FocusSession, GetFocusSessionsDto>();
+
+
 
         
     }

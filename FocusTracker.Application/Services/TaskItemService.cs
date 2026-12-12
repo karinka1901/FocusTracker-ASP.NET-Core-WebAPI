@@ -1,7 +1,10 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
 using FocusTracker.Application.Contracts;
+using FocusTracker.Application.DTOs.FocusSession;
 using FocusTracker.Application.DTOs.TaskItem;
+using FocusTracker.Common.Constants;
+using FocusTracker.Common.Enums;
 using FocusTracker.Common.Results;
 using FocusTracker.Domain.Data;
 using Microsoft.EntityFrameworkCore;
@@ -43,10 +46,9 @@ public class TaskItemService(FocusTrackerDbContext context, IMapper mapper, IUse
     public async Task<Result<GetTaskDto>> CreateTaskAsync(CreateTaskDto createTaskDto)
     {
         var userId = userService.UserId;
-        var user = await context.Users.
-            Where(u => u.Id == userId).FirstOrDefaultAsync();
-        if (user is null)
-            return Result<GetTaskDto>.NotFound();
+        if (string.IsNullOrWhiteSpace(userId))
+            return Result<GetTaskDto>.Failure(
+                new Error(ErrorCodes.Validation, "User is not authenticated."));
 
         var task = mapper.Map<TaskItem>(createTaskDto);
         task.UserId = userId;
@@ -60,6 +62,9 @@ public class TaskItemService(FocusTrackerDbContext context, IMapper mapper, IUse
     public async Task<Result> UpdateTaskAsync(int taskId, UpdateTaskDto updateTaskDto)
     {
         var userId = userService.UserId;
+        if (string.IsNullOrWhiteSpace(userId))
+            return Result.Failure(
+                new Error(ErrorCodes.Validation, "User is not authenticated."));
 
         if (taskId != updateTaskDto.Id)
             return Result.BadRequest(new Error("Validation", "Id does not match payload Id."));
@@ -81,6 +86,10 @@ public class TaskItemService(FocusTrackerDbContext context, IMapper mapper, IUse
     public async Task<Result> DeleteTaskAsync(int taskId)
     {
         var userId = userService.UserId;
+        if (string.IsNullOrWhiteSpace(userId))
+            return Result.Failure(
+                new Error(ErrorCodes.Validation, "User is not authenticated."));
+
         var task = await context.Tasks
             .FirstOrDefaultAsync(t => t.Id == taskId && t.UserId == userId);
         if (task is null)
@@ -90,6 +99,36 @@ public class TaskItemService(FocusTrackerDbContext context, IMapper mapper, IUse
         await context.SaveChangesAsync();
 
         return Result.Success();
+    }
+
+    public async Task<Result> UpdateTaskStatusAsync(int taskId, UpdateTaskStatusDto updateTaskDto)
+    {
+        var userId = userService.UserId;
+        if (string.IsNullOrWhiteSpace(userId))
+            return Result.Failure(
+                new Error(ErrorCodes.Validation, "User is not authenticated."));
+
+        var task = await context.Tasks
+            .FirstOrDefaultAsync(t => t.Id == taskId && t.UserId == userId);
+        if (task is null)
+            return Result.NotFound();
+
+        task.Status = updateTaskDto.Status;
+        task.UpdatedAt = DateTime.UtcNow;
+
+        await context.SaveChangesAsync();
+
+        return Result.Success();
+    }
+
+    public async Task<bool> AreTasksCompletedAsync()
+    {
+        var tasks = await GetTasksAsync();
+
+        var tasksCompleted = tasks.Value.All(t => t.Status == TaskStatusEnum.Completed);
+
+        if (tasksCompleted) return true;
+        else return false;
     }
 
 }

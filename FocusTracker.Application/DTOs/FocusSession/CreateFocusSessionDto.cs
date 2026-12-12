@@ -7,8 +7,8 @@ public class CreateFocusSessionDto
 {
     [Required]
     [Range(1, 180)]
-    public int DurationMinutes { get; set; }
+    public int PlannedDurationMinutes { get; set; }
 
-    public int? TaskItemId { get; set; }
+    //public int? TaskItemId { get; set; }
 
 }

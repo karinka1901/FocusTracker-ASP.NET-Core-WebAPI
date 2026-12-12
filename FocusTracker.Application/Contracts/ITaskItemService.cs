@@ -9,5 +9,7 @@ public interface ITaskItemService
     Task<Result> DeleteTaskAsync(int taskId);
     Task<Result<GetTaskDto>> GetTaskAsync(int taskId);
     Task<Result<IEnumerable<GetTasksDto>>> GetTasksAsync();
+    Task<bool> AreTasksCompletedAsync();
     Task<Result> UpdateTaskAsync(int taskId, UpdateTaskDto updateTaskDto);
+    Task<Result> UpdateTaskStatusAsync(int taskId, UpdateTaskStatusDto updateTaskDto);
 }
