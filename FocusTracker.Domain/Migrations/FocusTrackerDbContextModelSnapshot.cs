@@ -16,7 +16,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261212113826_AddUserDecorationTable";
+    public override string LastMigrationId => "20261213105644_AddWeatherLocation";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -84,6 +84,12 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("UserName")
                     .HasMaxLength(256)
                     .HasColumnType("nvarchar(256)");
+
+                b.Property<double?>("WeatherLatitude")
+                    .HasColumnType("float");
+
+                b.Property<double?>("WeatherLongitude")
+                    .HasColumnType("float");
 
                 b.HasKey("Id");
 

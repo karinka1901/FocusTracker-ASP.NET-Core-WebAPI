@@ -25,7 +25,8 @@ public class UserService(UserManager<ApplicationUser> userManager, IOptions<JwtS
         {
             Email = registerUserDto.Email,
             UserName = registerUserDto.DisplayName,
-            DisplayName = registerUserDto.DisplayName
+            DisplayName = registerUserDto.DisplayName,
+            
         };
 
         var result = await userManager.CreateAsync(user, registerUserDto.Password); // CreateAsync method creates a new user in the database with the specified password. It returns an IdentityResult object that indicates whether the operation was successful or not.

@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "FocusTracker.Application": {
+      "commandName": "Project"
+    },
+    "Profile 1": {
+      "commandName": "Executable"
+    }
+  }
+}

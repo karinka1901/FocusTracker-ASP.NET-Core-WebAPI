@@ -150,6 +150,7 @@ public class DecorationService(FocusTrackerDbContext context, IUserService userS
         {
             UserId = userId,
             DecorationId = decorId,
+            Decoration = decorationItem,
             UnlockedAt = DateTime.UtcNow,
             IsPlaced = false
         };
@@ -173,6 +174,7 @@ public class DecorationService(FocusTrackerDbContext context, IUserService userS
 
         //Single item
         var decorationItem = await context.UserDecorations
+            .Include(d => d.Decoration)
             .Where(d => d.DecorationId == decorId && d.UserId == userId)
             .FirstOrDefaultAsync();
         if (decorationItem is null)
@@ -196,6 +198,7 @@ public class DecorationService(FocusTrackerDbContext context, IUserService userS
 
         //Single item
         var decorationItem = await context.UserDecorations
+            .Include(d => d.Decoration)
             .Where(d => d.DecorationId == decorId && d.UserId == userId)
             .FirstOrDefaultAsync();
         if (decorationItem is null)

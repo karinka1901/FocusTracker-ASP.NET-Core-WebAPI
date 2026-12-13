@@ -1,10 +1,7 @@
 ﻿using FocusTracker.Application.Contracts;
 using FocusTracker.Application.DTOs.TaskItem;
-using FocusTracker.Common.Results;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using static Microsoft.Data.SqlClient.Internal.SqlClientEventSource;
 
 namespace FocusTracker.Api.Controllers
 {
@@ -22,7 +19,7 @@ namespace FocusTracker.Api.Controllers
         }
 
         [HttpGet("{taskId:int}")]
-        public async Task<ActionResult<GetTaskDto>> GetTask([FromRoute]int taskId)
+        public async Task<ActionResult<GetTaskDto>> GetTask([FromRoute] int taskId)
         {
             var result = await taskItemService.GetTaskAsync(taskId);
 
@@ -34,7 +31,7 @@ namespace FocusTracker.Api.Controllers
         {
             var result = await taskItemService.CreateTaskAsync(createTaskDto);
 
-            return CreatedAtAction(nameof(GetTask), new { taskId = result.Value!.Id },result.Value); 
+            return CreatedAtAction(nameof(GetTask), new { taskId = result.Value!.Id }, result.Value);
         }
 
         [HttpPut("{taskId:int}")]
@@ -52,7 +49,7 @@ namespace FocusTracker.Api.Controllers
         }
 
         [HttpPatch("{taskId:int}/status")]
-        public async Task<ActionResult> UpdateTaskStatus([FromRoute] int taskId, [FromBody]UpdateTaskStatusDto dto)
+        public async Task<ActionResult> UpdateTaskStatus([FromRoute] int taskId, [FromBody] UpdateTaskStatusDto dto)
         {
             var result = await taskItemService.UpdateTaskStatusAsync(taskId, dto);
 

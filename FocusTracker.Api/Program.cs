@@ -3,12 +3,16 @@ using FocusTracker.Application.MappingProfile;
 using FocusTracker.Application.Services;
 using FocusTracker.Common.Options;
 using FocusTracker.Domain.Data;
+using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using System.Text.Json.Serialization;
+using static FocusTracker.Application.MappingProfile.FocusSessionMappingProfile;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -46,6 +50,10 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddAutoMapper(cfg => { }, typeof(TaskItemMappingProfile).Assembly);
 builder.Services.AddAutoMapper(cfg => { }, typeof(FocusSessionMappingProfile).Assembly);
+builder.Services.AddAutoMapper(cfg => { }, typeof(TaskItemMappingProfile).Assembly);
+builder.Services.AddAutoMapper(cfg => { }, typeof(UserProgressMappingProfile).Assembly);
+builder.Services.AddAutoMapper(cfg => { }, typeof(DecorationMappingProfile).Assembly);
+
 
 #region register services
 builder.Services.AddScoped<ITaskItemService, TaskItemService>();
@@ -53,6 +61,8 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IFocusSessionService, FocusSessionService>();
 builder.Services.AddScoped<IUserProgressService, UserProgressService>();
 builder.Services.AddScoped<IDecorationService, DecorationService>();
+builder.Services.AddHttpClient<IWeatherService, WeatherService>();
+
 #endregion
 
 #region Auth
@@ -81,6 +91,21 @@ AddJwtBearer(options =>
 builder.Services.AddAuthorization();
 #endregion
 
+builder.Services.AddHealthChecks()
+        .AddCheck("self", () => HealthCheckResult.Healthy("Application is running"),
+            tags: ["api"])
+        .AddDbContextCheck<FocusTrackerDbContext>(
+            name: "database",
+            failureStatus: HealthStatus.Unhealthy,
+            tags: ["db", "sql"]);
+
+builder.Services.AddHealthChecksUI(setup =>
+{
+    setup.SetEvaluationTimeInSeconds(10);
+    setup.MaximumHistoryEntriesPerEndpoint(50);
+    setup.AddHealthCheckEndpoint("FocusTracker API", "/healthz");
+}).AddInMemoryStorage();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -90,6 +115,18 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.MapHealthChecks("/healthz", new HealthCheckOptions
+{
+    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+});
+
+app.MapHealthChecksUI(options =>
+{
+    options.UIPath = "/healthchecks-ui";
+    options.ApiPath = "/healthchecks-api";
+});
+
 app.UseAuthentication();
 app.UseAuthorization();
 

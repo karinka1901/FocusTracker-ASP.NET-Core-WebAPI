@@ -39,7 +39,12 @@ public class FocusSessionMappingProfile : Profile
     {
         public UserProgressMappingProfile()
         {
-            CreateMap<UserProgress, GetUserProgressDto>();
+            CreateMap<UserProgress, GetUserProgressDto>()
+                .ForCtorParam(nameof(GetUserProgressDto.TotalFocusMinutesEarned),
+                    opt => opt.MapFrom(src => src.TotalFocusMinutes));
+
+
+
         }
     }
 
@@ -50,7 +55,10 @@ public class FocusSessionMappingProfile : Profile
             CreateMap<Decoration, GetDecorationDto>()
                 .ForCtorParam(nameof(GetDecorationDto.PriceInFocusMinutes),
                     opt => opt.MapFrom(src => src.RequiredMinutes));
-            CreateMap<UserDecoration, GetUserDecorationDto>();
+
+            CreateMap<UserDecoration, GetUserDecorationDto>()
+                .ForCtorParam(nameof(GetUserDecorationDto.Name),
+                    opt => opt.MapFrom(src => src.Decoration.Name));
 
             CreateMap<CreateDecorationDto, Decoration>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore());

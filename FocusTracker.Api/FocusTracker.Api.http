@@ -2,6 +2,7 @@
 @userId = 1
 @taskId = 1
 @userToken = 
+@adminToken =
 ###
 PUT {{FocusTracker.Api_HostAddress}}/api/taskitems/{{userId}}
 Content-Type: application/json
@@ -26,6 +27,7 @@ POST {{FocusTracker.Api_HostAddress}}/api/auth/register
 Content-Type: application/json
 
 {
+
 }
 
 ###
@@ -99,5 +101,131 @@ Authorization: Bearer {{userToken}}
 {
   "status": "Completed"
 }
+
+###
+
+POST {{FocusTracker.Api_HostAddress}}/api/auth/promote-admin
+Content-Type: application/json
+
+"karinka@admin.com"
+
+###
+
+
+###
+POST {{FocusTracker.Api_HostAddress}}/api/decoration
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+    "name": "Cool Cat",
+    "description": "Cat in a blanket",
+    "requiredMinutes": 10,
+    "imageUrl": "https://i.pinimg.com/736x/1e/2b/6f/1e2b6f228f9c94d86be8961e734ce786.jpg"
+}
+
+
+
+###
+
+GET {{FocusTracker.Api_HostAddress}}/api/decoration
+Content-Type: application/json
+
+###
+
+PATCH {{FocusTracker.Api_HostAddress}}/api/decoration/2
+Content-Type: application/json-patch+json
+Authorization: Bearer {{adminToken}}
+[
+   {
+        "op": "replace",
+        "path": "/requiredMinutes",
+        "value": 150
+    }
+
+]
+
+###
+### USER PROGRESS
+
+GET {{FocusTracker.Api_HostAddress}}/api/userprogress
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+###
+
+PATCH {{FocusTracker.Api_HostAddress}}/api/userprogress/add-minutes
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "minutes": "200"
+}
+
+###
+
+PATCH {{FocusTracker.Api_HostAddress}}/api/userprogress/deduct-minutes
+Content-Type: application/json
+
+{
+  //AdjustFocusMinutesDto
+}
+
+###
+### DECORATIONS
+
+
+GET {{FocusTracker.Api_HostAddress}}/api/decoration
+
+###
+
+POST {{FocusTracker.Api_HostAddress}}/api/decoration
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "name": "Cool Cat",
+    "description": "Cat in a blanket",
+    "requiredMinutes": 10,
+    "imageUrl": "https://i.pinimg.com/736x/1e/2b/6f/1e2b6f228f9c94d86be8961e734ce786.jpg"
+}
+
+###
+
+GET {{FocusTracker.Api_HostAddress}}/api/decoration/owned
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+###
+
+GET {{FocusTracker.Api_HostAddress}}/api/decoration/1
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+###
+
+PATCH {{FocusTracker.Api_HostAddress}}/api/decoration/{decorId:int}
+Content-Type: application/json
+
+{
+  //JsonPatchDocument
+}
+
+###
+
+PATCH {{FocusTracker.Api_HostAddress}}/api/decoration/{decorId:int}/place
+
+###
+
+PATCH {{FocusTracker.Api_HostAddress}}/api/decoration/{decorId:int}/remove
+
+###
+
+@decorId=2
+POST {{FocusTracker.Api_HostAddress}}/api/decoration/{{decorId}}/purchase
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+###
+
+GET {{FocusTracker.Api_HostAddress}}/api/weather
 
 ###
