@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace FocusTracker.Application.DTOs.Decorations;
+namespace FocusTracker.Application.DTOs.Blueprint;
 
-public class CreateDecorationDto
+public class CreateBlueprintDto
 {
     [Required]
     public string Name { get; set; } = string.Empty;

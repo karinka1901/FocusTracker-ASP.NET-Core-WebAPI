@@ -16,7 +16,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213105644_AddWeatherLocation";
+    public override string LastMigrationId => "20261213131256_RenamedTables";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -104,7 +104,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("AspNetUsers");
             });
 
-        modelBuilder.Entity("FocusTracker.Domain.Data.Decoration", b =>
+        modelBuilder.Entity("FocusTracker.Domain.Data.Blueprint", b =>
             {
                 var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
@@ -128,7 +128,34 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.ToTable("Decorations");
+                b.ToTable("Blueprints");
+            });
+
+        modelBuilder.Entity("FocusTracker.Domain.Data.BuiltItem", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<DateTime?>("CompletedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<bool>("IsPlaced")
+                    .HasColumnType("bit");
+
+                b.Property<int>("ItemStatus")
+                    .HasColumnType("int");
+
+                b.Property<int>("UserBLueprintId")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserBLueprintId");
+
+                b.ToTable("BuiltItems");
             });
 
         modelBuilder.Entity("FocusTracker.Domain.Data.FocusSession", b =>
@@ -141,6 +168,9 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<TimeSpan?>("ActualDuration")
                     .HasColumnType("time");
+
+                b.Property<int?>("EarnedMinutes")
+                    .HasColumnType("int");
 
                 b.Property<DateTime?>("EndedAt")
                     .HasColumnType("datetime2");
@@ -200,7 +230,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Tasks");
             });
 
-        modelBuilder.Entity("FocusTracker.Domain.Data.UserDecoration", b =>
+        modelBuilder.Entity("FocusTracker.Domain.Data.UserBlueprint", b =>
             {
                 var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
@@ -208,11 +238,11 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
 
-                b.Property<int>("DecorationId")
+                b.Property<int>("BlueprintsId")
                     .HasColumnType("int");
 
-                b.Property<bool>("IsPlaced")
-                    .HasColumnType("bit");
+                b.Property<int>("DecorationId")
+                    .HasColumnType("int");
 
                 b.Property<DateTime>("UnlockedAt")
                     .HasColumnType("datetime2");
@@ -223,12 +253,12 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.HasIndex("DecorationId");
+                b.HasIndex("BlueprintsId");
 
                 b.HasIndex("UserId", "DecorationId")
                     .IsUnique();
 
-                b.ToTable("UserDecorations");
+                b.ToTable("UserBlueprints");
             });
 
         modelBuilder.Entity("FocusTracker.Domain.Data.UserProgress", b =>
@@ -405,6 +435,17 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("AspNetUserTokens");
             });
 
+        modelBuilder.Entity("FocusTracker.Domain.Data.BuiltItem", b =>
+            {
+                b.HasOne("FocusTracker.Domain.Data.UserBlueprint", "UserBlueprint")
+                    .WithMany()
+                    .HasForeignKey("UserBLueprintId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("UserBlueprint");
+            });
+
         modelBuilder.Entity("FocusTracker.Domain.Data.FocusSession", b =>
             {
                 b.HasOne("FocusTracker.Domain.Data.ApplicationUser", "User")
@@ -427,11 +468,11 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("User");
             });
 
-        modelBuilder.Entity("FocusTracker.Domain.Data.UserDecoration", b =>
+        modelBuilder.Entity("FocusTracker.Domain.Data.UserBlueprint", b =>
             {
-                b.HasOne("FocusTracker.Domain.Data.Decoration", "Decoration")
+                b.HasOne("FocusTracker.Domain.Data.Blueprint", "Blueprints")
                     .WithMany()
-                    .HasForeignKey("DecorationId")
+                    .HasForeignKey("BlueprintsId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
@@ -441,7 +482,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.Navigation("Decoration");
+                b.Navigation("Blueprints");
 
                 b.Navigation("User");
             });

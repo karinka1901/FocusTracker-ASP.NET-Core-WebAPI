@@ -93,6 +93,8 @@ public class FocusSessionService(FocusTrackerDbContext context, IMapper mapper, 
         //Session completed fully
         var plannedDuration = TimeSpan.FromMinutes(session.PlannedDurationMinutes);
         var allTasksCompleted = await taskService.AreTasksCompletedAsync();
+        var earnedMinutes = (int)session.ActualDuration.Value.TotalMinutes;
+
 
         if (session.ActualDuration >= plannedDuration || allTasksCompleted)
             session.Status = SessionStatusEnum.Completed;

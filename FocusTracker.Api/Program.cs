@@ -60,7 +60,7 @@ builder.Services.AddScoped<ITaskItemService, TaskItemService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IFocusSessionService, FocusSessionService>();
 builder.Services.AddScoped<IUserProgressService, UserProgressService>();
-builder.Services.AddScoped<IDecorationService, DecorationService>();
+builder.Services.AddScoped<IBlueprintService, BlueprintService>();
 builder.Services.AddHttpClient<IWeatherService, WeatherService>();
 
 #endregion

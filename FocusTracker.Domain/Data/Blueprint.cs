@@ -1,6 +1,6 @@
 ﻿namespace FocusTracker.Domain.Data;
 
-public class Decoration
+public class Blueprint
 {
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;

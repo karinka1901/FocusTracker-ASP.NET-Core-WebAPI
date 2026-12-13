@@ -1,6 +1,6 @@
-﻿namespace FocusTracker.Application.DTOs.Decorations;
+﻿namespace FocusTracker.Application.DTOs.Blueprint;
 
-public record GetDecorationDto(
+public record GetBlueprintDto(
     int Id,
     string Name,
     string? Description,

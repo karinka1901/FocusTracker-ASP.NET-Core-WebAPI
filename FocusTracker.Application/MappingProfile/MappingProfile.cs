@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using FocusTracker.Application.DTOs.Decorations;
+using FocusTracker.Application.DTOs.Blueprint;
 using FocusTracker.Application.DTOs.FocusSession;
 using FocusTracker.Application.DTOs.TaskItem;
 using FocusTracker.Application.DTOs.UserProgress;
@@ -32,7 +32,7 @@ public class FocusSessionMappingProfile : Profile
             .ForMember(dest => dest.UserId, opt => opt.Ignore());
 
         CreateMap<FocusSession, GetFocusSessionDto>();
-        CreateMap<FocusSession, GetFocusSessionsDto>();  
+        CreateMap<FocusSession, GetFocusSessionsDto>();
     }
 
     public class UserProgressMappingProfile : Profile
@@ -52,19 +52,19 @@ public class FocusSessionMappingProfile : Profile
     {
         public DecorationMappingProfile()
         {
-            CreateMap<Decoration, GetDecorationDto>()
-                .ForCtorParam(nameof(GetDecorationDto.PriceInFocusMinutes),
+            CreateMap<Blueprint, GetBlueprintDto>()
+                .ForCtorParam(nameof(GetBlueprintDto.PriceInFocusMinutes),
                     opt => opt.MapFrom(src => src.RequiredMinutes));
 
-            CreateMap<UserDecoration, GetUserDecorationDto>()
-                .ForCtorParam(nameof(GetUserDecorationDto.Name),
-                    opt => opt.MapFrom(src => src.Decoration.Name));
+            CreateMap<UserBlueprint, GetUserBlueprintDto>()
+                .ForCtorParam(nameof(GetUserBlueprintDto.Name),
+                    opt => opt.MapFrom(src => src.Blueprints.Name));
 
-            CreateMap<CreateDecorationDto, Decoration>()
+            CreateMap<CreateBlueprintDto, Blueprint>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore());
 
-            CreateMap<Decoration, UpdateDecorationDto>();
-            CreateMap<UpdateDecorationDto, Decoration>()
+            CreateMap<Blueprint, UpdateBlueprintto>();
+            CreateMap<UpdateBlueprintto, Blueprint>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore());
         }
     }

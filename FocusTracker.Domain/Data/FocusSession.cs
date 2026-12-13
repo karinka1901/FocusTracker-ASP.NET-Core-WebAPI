@@ -15,5 +15,6 @@ public class FocusSession
     public TimeSpan? ActualDuration { get; set; }
     public SessionStatusEnum Status { get; set; } = SessionStatusEnum.Active;
 
+    public int? EarnedMinutes { get; set; }
 
 }

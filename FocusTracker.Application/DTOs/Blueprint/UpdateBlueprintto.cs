@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace FocusTracker.Application.DTOs.Decorations;
+namespace FocusTracker.Application.DTOs.Blueprint;
 
-public class UpdateDecorationDto
+public class UpdateBlueprintto
 {
     public int Id { get; set; }
 
