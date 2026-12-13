@@ -51,6 +51,8 @@ builder.Services.AddAutoMapper(cfg => { }, typeof(FocusSessionMappingProfile).As
 builder.Services.AddScoped<ITaskItemService, TaskItemService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IFocusSessionService, FocusSessionService>();
+builder.Services.AddScoped<IUserProgressService, UserProgressService>();
+builder.Services.AddScoped<IDecorationService, DecorationService>();
 #endregion
 
 #region Auth

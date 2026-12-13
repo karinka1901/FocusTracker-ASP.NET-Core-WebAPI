@@ -17,7 +17,7 @@ using System.Text;
 
 namespace FocusTracker.Application.Services;
 
-public class UserService(UserManager<ApplicationUser> userManager, IOptions<JwtSettings> jwtSettings, IHttpContextAccessor httpContextAccessor, FocusTrackerDbContext focusTrackerDbContext) : IUserService
+public class UserService(UserManager<ApplicationUser> userManager, IOptions<JwtSettings> jwtSettings, IHttpContextAccessor httpContextAccessor, FocusTrackerDbContext context) : IUserService
 {
     public async Task<Result<RegisteredUserDto>> RegisterAsync(RegisterUserDto registerUserDto)
     {
@@ -45,6 +45,15 @@ public class UserService(UserManager<ApplicationUser> userManager, IOptions<JwtS
 
             return Result<RegisteredUserDto>.BadRequest(errors);
         }
+        //User Progress Init
+        var userProgress = new UserProgress
+        {
+            UserId = user.Id,
+            FocusMinutes = 0,
+            TotalFocusMinutes = 0
+        };
+        context.UserProgress.Add(userProgress);
+        await context.SaveChangesAsync();
 
         var registeredUserDto = new RegisteredUserDto
         {
@@ -119,4 +128,27 @@ public class UserService(UserManager<ApplicationUser> userManager, IOptions<JwtS
            .User?
            .FindFirst(ClaimTypes.NameIdentifier)?.Value
        ?? string.Empty;
+
+    #region temp function to promote me as an ADMIN
+    public async Task<Result> PromoteToAdminAsync(string email)
+    {
+        var user = await userManager.FindByEmailAsync(email);
+
+        if (user is null)
+            return Result.Failure(
+                new Error(ErrorCodes.NotFound, "User not found."));
+
+        if (await userManager.IsInRoleAsync(user, RoleNames.Admin))
+            return Result.Success();
+
+        var result = await userManager.AddToRoleAsync(user, RoleNames.Admin);
+
+        if (!result.Succeeded)
+            return Result.Failure(
+                result.Errors.Select(e =>
+                    new Error(ErrorCodes.Validation, e.Description)).ToArray());
+
+        return Result.Success();
+    }
+    #endregion
 }

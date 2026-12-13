@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
+using FocusTracker.Application.DTOs.Decorations;
 using FocusTracker.Application.DTOs.FocusSession;
 using FocusTracker.Application.DTOs.TaskItem;
+using FocusTracker.Application.DTOs.UserProgress;
 using FocusTracker.Domain.Data;
 namespace FocusTracker.Application.MappingProfile;
 
@@ -30,10 +32,32 @@ public class FocusSessionMappingProfile : Profile
             .ForMember(dest => dest.UserId, opt => opt.Ignore());
 
         CreateMap<FocusSession, GetFocusSessionDto>();
-        CreateMap<FocusSession, GetFocusSessionsDto>();
+        CreateMap<FocusSession, GetFocusSessionsDto>();  
+    }
 
+    public class UserProgressMappingProfile : Profile
+    {
+        public UserProgressMappingProfile()
+        {
+            CreateMap<UserProgress, GetUserProgressDto>();
+        }
+    }
 
+    public class DecorationMappingProfile : Profile
+    {
+        public DecorationMappingProfile()
+        {
+            CreateMap<Decoration, GetDecorationDto>()
+                .ForCtorParam(nameof(GetDecorationDto.PriceInFocusMinutes),
+                    opt => opt.MapFrom(src => src.RequiredMinutes));
+            CreateMap<UserDecoration, GetUserDecorationDto>();
 
-        
+            CreateMap<CreateDecorationDto, Decoration>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore());
+
+            CreateMap<Decoration, UpdateDecorationDto>();
+            CreateMap<UpdateDecorationDto, Decoration>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore());
+        }
     }
 }

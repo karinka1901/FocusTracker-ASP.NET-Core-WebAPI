@@ -16,7 +16,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261212102620_UpdatedItemTask";
+    public override string LastMigrationId => "20261212113826_AddUserDecorationTable";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -98,6 +98,33 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("AspNetUsers");
             });
 
+        modelBuilder.Entity("FocusTracker.Domain.Data.Decoration", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("Description")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("ImageUrl")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<int>("RequiredMinutes")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.ToTable("Decorations");
+            });
+
         modelBuilder.Entity("FocusTracker.Domain.Data.FocusSession", b =>
             {
                 var id = b.Property<int>("Id")
@@ -167,6 +194,37 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Tasks");
             });
 
+        modelBuilder.Entity("FocusTracker.Domain.Data.UserDecoration", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<int>("DecorationId")
+                    .HasColumnType("int");
+
+                b.Property<bool>("IsPlaced")
+                    .HasColumnType("bit");
+
+                b.Property<DateTime>("UnlockedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("UserId")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(450)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("DecorationId");
+
+                b.HasIndex("UserId", "DecorationId")
+                    .IsUnique();
+
+                b.ToTable("UserDecorations");
+            });
+
         modelBuilder.Entity("FocusTracker.Domain.Data.UserProgress", b =>
             {
                 var id = b.Property<int>("Id")
@@ -175,18 +233,15 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
 
-                b.Property<int>("Coins")
+                b.Property<int>("FocusMinutes")
                     .HasColumnType("int");
 
-                b.Property<int>("Level")
+                b.Property<int>("TotalFocusMinutes")
                     .HasColumnType("int");
 
                 b.Property<string>("UserId")
                     .IsRequired()
                     .HasColumnType("nvarchar(450)");
-
-                b.Property<int>("XP")
-                    .HasColumnType("int");
 
                 b.HasKey("Id");
 
@@ -362,6 +417,25 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("FocusTracker.Domain.Data.UserDecoration", b =>
+            {
+                b.HasOne("FocusTracker.Domain.Data.Decoration", "Decoration")
+                    .WithMany()
+                    .HasForeignKey("DecorationId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("FocusTracker.Domain.Data.ApplicationUser", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Decoration");
 
                 b.Navigation("User");
             });

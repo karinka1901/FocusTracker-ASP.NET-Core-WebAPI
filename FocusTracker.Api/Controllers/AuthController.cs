@@ -1,5 +1,6 @@
 ﻿using FocusTracker.Application.Contracts;
 using FocusTracker.Application.DTOs.Auth;
+using FocusTracker.Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -23,5 +24,13 @@ public class AuthController(IUserService usersService) : BaseApiController
     {
         var result = await usersService.LoignAsync(loginUserDto);
         return ToActionResult(result);
+    }
+
+    [HttpPost("promote-admin")]
+    public async Task<IActionResult> PromoteAdmin([FromBody] string adminEmail)
+    {
+        var result = await usersService.PromoteToAdminAsync(adminEmail);
+
+        return Ok();
     }
 }
