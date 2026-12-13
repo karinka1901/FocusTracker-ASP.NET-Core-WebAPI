@@ -26,7 +26,7 @@ public class UserService(UserManager<ApplicationUser> userManager, IOptions<JwtS
             Email = registerUserDto.Email,
             UserName = registerUserDto.DisplayName,
             DisplayName = registerUserDto.DisplayName,
-            
+
         };
 
         var result = await userManager.CreateAsync(user, registerUserDto.Password); // CreateAsync method creates a new user in the database with the specified password. It returns an IdentityResult object that indicates whether the operation was successful or not.
@@ -130,26 +130,5 @@ public class UserService(UserManager<ApplicationUser> userManager, IOptions<JwtS
            .FindFirst(ClaimTypes.NameIdentifier)?.Value
        ?? string.Empty;
 
-    #region temp function to promote me as an ADMIN
-    public async Task<Result> PromoteToAdminAsync(string email)
-    {
-        var user = await userManager.FindByEmailAsync(email);
 
-        if (user is null)
-            return Result.Failure(
-                new Error(ErrorCodes.NotFound, "User not found."));
-
-        if (await userManager.IsInRoleAsync(user, RoleNames.Admin))
-            return Result.Success();
-
-        var result = await userManager.AddToRoleAsync(user, RoleNames.Admin);
-
-        if (!result.Succeeded)
-            return Result.Failure(
-                result.Errors.Select(e =>
-                    new Error(ErrorCodes.Validation, e.Description)).ToArray());
-
-        return Result.Success();
-    }
-    #endregion
 }

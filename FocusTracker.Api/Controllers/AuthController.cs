@@ -25,12 +25,4 @@ public class AuthController(IUserService usersService) : BaseApiController
         var result = await usersService.LoignAsync(loginUserDto);
         return ToActionResult(result);
     }
-
-    [HttpPost("promote-admin")]
-    public async Task<IActionResult> PromoteAdmin([FromBody] string adminEmail)
-    {
-        var result = await usersService.PromoteToAdminAsync(adminEmail);
-
-        return Ok();
-    }
 }

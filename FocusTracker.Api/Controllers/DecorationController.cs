@@ -1,11 +1,9 @@
 ﻿using FocusTracker.Application.Contracts;
 using FocusTracker.Application.DTOs.Decorations;
 using FocusTracker.Common.Constants;
-using FocusTracker.Common.Results;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Infrastructure;
 
 namespace FocusTracker.Api.Controllers;
 
@@ -22,7 +20,7 @@ public class DecorationController(IDecorationService decorationService) : BaseAp
     }
 
     [HttpGet("{decorId:int}")]
-    public async Task<ActionResult<GetDecorationDto>> GetDecoration([FromRoute]int decorId)
+    public async Task<ActionResult<GetDecorationDto>> GetDecoration([FromRoute] int decorId)
     {
         var result = await decorationService.GetDecorationItemAsync(decorId);
         return ToActionResult(result);
@@ -47,7 +45,7 @@ public class DecorationController(IDecorationService decorationService) : BaseAp
     }
 
     [HttpPatch("{decorId:int}/place")]
-    public async Task<ActionResult<GetUserDecorationDto>> PatchPlaceDecoration([FromRoute]int decorId)
+    public async Task<ActionResult<GetUserDecorationDto>> PatchPlaceDecoration([FromRoute] int decorId)
     {
         var result = await decorationService.PlaceDecorationAsync(decorId);
         return ToActionResult(result);
