@@ -45,7 +45,7 @@ Users earn **Focus Minutes** during each completed focus session, which can be s
 - Track lifetime earned minutes.
 - Award rewards based on completed focus sessions.
 
-### Blueprint and Construction System (In Development)
+### Blueprint and Construction System 
 
 - Browse available blueprints.
 - Purchase blueprints using Focus Minutes.
