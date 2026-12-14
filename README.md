@@ -28,40 +28,32 @@ Users earn **Focus Minutes** during each completed focus session, which can be s
 
 - Create, view, update and delete tasks.
 - Track task status and completion.
-- Associate tasks with focus sessions.
 
 ### Focus Sessions
 
 - Start and end focus sessions.
 - Track planned and actual focus duration.
-- Associate sessions with tasks.
 - Prevent multiple active sessions for the same user.
-- Track session completion status.
+- Track session completion and abandonment status.
+- Associate a blueprint with a focus session.
+- Automatically create a built item when a session ends.
 
 ### Progress and Rewards
 
 - Focus Minutes currency system.
 - Track current spendable balance.
-- Track lifetime earned Focus Minutes.
-- Reward system for completed focus sessions (planned).
+- Track lifetime earned minutes.
+- Award rewards based on completed focus sessions.
 
 ### Blueprint and Construction System (In Development)
 
 - Browse available blueprints.
 - Purchase blueprints using Focus Minutes.
 - Maintain an inventory of owned blueprints.
-- Assign a blueprint to an active construction project.
-- Track construction progress across focus sessions.
-- Allow one active construction project per user.
-- Introduce damaged construction when sessions are abandoned.
-- Place completed items in the virtual room.
-
-### Virtual Room (Planned)
-
-- Customisable room environment.
-- Place and arrange completed furniture and decorations.
-- Animal companion with interactive animations.
-- Visual construction progress and environmental changes.
+- Select an owned blueprint when starting a focus session.
+- Craft items through completed focus sessions.
+- Create damaged items when sessions are abandoned.
+- Place and remove completed items.
 
 ## Technology Stack
 
