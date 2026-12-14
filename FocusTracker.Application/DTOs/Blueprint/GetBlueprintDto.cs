@@ -4,6 +4,6 @@ public record GetBlueprintDto(
     int Id,
     string Name,
     string? Description,
-    int PriceInFocusMinutes,
-    string ImageUrl
+    int PriceInMinutes
 );
+

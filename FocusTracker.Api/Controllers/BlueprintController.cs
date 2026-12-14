@@ -34,7 +34,7 @@ public class BlueprintController(IBlueprintService blueprintService) : BaseApiCo
     }
 
     [HttpPost("{blueprintId}/purchase")]
-    public async Task<ActionResult<GetUserBlueprintDto>> PostPurchaseBlueprint(int blueprintId)
+    public async Task<ActionResult<GetUserBlueprintDto>> PostPurchaseBlueprint([FromRoute] int blueprintId)
     {
         var result = await blueprintService.PurchaseBlueprintAsync(blueprintId);
 
@@ -44,18 +44,12 @@ public class BlueprintController(IBlueprintService blueprintService) : BaseApiCo
         return ToActionResult(result);
     }
 
-    [HttpPatch("{blueprintId:int}/place")]
-    public async Task<ActionResult<GetUserBlueprintDto>> PatchPlaceBlueprint([FromRoute] int blueprintId)
-    {
-        var result = await blueprintService.PlaceBlueprintAsync(blueprintId);
-        return ToActionResult(result);
-    }
 
-
-    [HttpPatch("{blueprintId:int}/remove")]
-    public async Task<ActionResult<GetUserBlueprintDto>> PatchRemoveBlueprint([FromRoute] int blueprintId)
+    [HttpDelete("{blueprintId:int}/remove")]
+    [Authorize(Roles = RoleNames.Admin)]
+    public async Task<ActionResult> DeleteBlueprint([FromRoute] int blueprintId)
     {
-        var result = await blueprintService.RemoveBlueprintAsync(blueprintId);
+        var result = await blueprintService.DeleteBlueprintAdminAsync(blueprintId);
         return ToActionResult(result);
     }
 
@@ -63,7 +57,7 @@ public class BlueprintController(IBlueprintService blueprintService) : BaseApiCo
     [Authorize(Roles = RoleNames.Admin)]
     public async Task<ActionResult<GetBlueprintDto>> PostBlueprint([FromBody] CreateBlueprintDto dto)
     {
-        var result = await blueprintService.CreateBlueprintsAsync(dto);
+        var result = await blueprintService.CreateBlueprintAdminAsync(dto);
 
         if (!result.IsSuccess)
             return ToActionResult(result);
@@ -79,7 +73,7 @@ public class BlueprintController(IBlueprintService blueprintService) : BaseApiCo
     [Authorize(Roles = RoleNames.Admin)]
     public async Task<ActionResult> PatchBlueprint([FromRoute] int blueprintId, [FromBody] JsonPatchDocument<UpdateBlueprintto> patchDoc)
     {
-        var result = await blueprintService.UpdateBlueprintAsync(blueprintId, patchDoc);
+        var result = await blueprintService.UpdateBlueprintAdminAsync(blueprintId, patchDoc);
 
         return ToActionResult(result);
     }

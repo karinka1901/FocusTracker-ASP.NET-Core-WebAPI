@@ -20,8 +20,6 @@ public class FocusTrackerDbContext(DbContextOptions<FocusTrackerDbContext> optio
         base.OnModelCreating(modelBuilder);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(FocusTrackerDbContext).Assembly);
 
-        modelBuilder.Entity<UserBlueprint>()
-            .HasIndex(ud => new { ud.UserId, ud.BlueprintId })
-            .IsUnique();
+       
     }
 }

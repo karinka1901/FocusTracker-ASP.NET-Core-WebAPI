@@ -36,7 +36,8 @@ POST {{FocusTracker.Api_HostAddress}}/api/auth/login
 Content-Type: application/json
 
 {
-
+  "email": "",
+  "password": ""
 }
 
 ###
@@ -52,7 +53,7 @@ Authorization: Bearer {{userToken}}
 
 POST {{FocusTracker.Api_HostAddress}}/api/TaskItems
 Content-Type: application/json
-Authorization: Bearer {{userToken}}
+Authorization: Bearer {{adminToken}}
 
 {
   "title": "NEW TASK",
@@ -62,7 +63,7 @@ Authorization: Bearer {{userToken}}
 
 ###
 
-PUT {{FocusTracker.Api_HostAddress}}/api/TaskItems/1008
+PUT {{FocusTracker.Api_HostAddress}}/api/TaskItems/2003
 Content-Type: application/json
 Authorization: Bearer {{userToken}}
 
@@ -77,29 +78,30 @@ Authorization: Bearer {{userToken}}
 
 POST {{FocusTracker.Api_HostAddress}}/api/focussession
 Content-Type: application/json
-Authorization: Bearer {{userToken}}
+Authorization: Bearer {{adminToken}}
 {
-  "plannedDurationMinutes": 25
+  "plannedDurationMinutes": 1,
+  "blueprintId": 1
 }
 ###
 
 GET {{FocusTracker.Api_HostAddress}}/api/focussession
 Content-Type: application/json
-Authorization: Bearer {{userToken}}
+Authorization: Bearer {{adminToken}}
 ###
 
 ###
 DELETE {{FocusTracker.Api_HostAddress}}/api/focussession
 Content-Type: application/json
-Authorization: Bearer {{userToken}}
+Authorization: Bearer {{adminToken}}
 
 ###
-PATCH {{FocusTracker.Api_HostAddress}}/api/TaskItems/2002/status
+PATCH {{FocusTracker.Api_HostAddress}}/api/TaskItems/2003/status
 Content-Type: application/json
-Authorization: Bearer {{userToken}}
+Authorization: Bearer {{adminToken}}
 
 {
-  "status": "Completed"
+  "status": "InProgress"
 }
 
 ###
@@ -128,24 +130,6 @@ Authorization: Bearer {{adminToken}}
 
 ###
 
-GET {{FocusTracker.Api_HostAddress}}/api/decoration
-Content-Type: application/json
-
-###
-
-PATCH {{FocusTracker.Api_HostAddress}}/api/decoration/2
-Content-Type: application/json-patch+json
-Authorization: Bearer {{adminToken}}
-[
-   {
-        "op": "replace",
-        "path": "/requiredMinutes",
-        "value": 150
-    }
-
-]
-
-###
 ### USER PROGRESS
 
 GET {{FocusTracker.Api_HostAddress}}/api/userprogress
@@ -175,35 +159,18 @@ Content-Type: application/json
 ### DECORATIONS
 
 
-GET {{FocusTracker.Api_HostAddress}}/api/decoration
 
-###
-
-POST {{FocusTracker.Api_HostAddress}}/api/decoration
-Content-Type: application/json
-Authorization: Bearer {{adminToken}}
-
-{
-  "name": "Cool Cat",
-    "description": "Cat in a blanket",
-    "requiredMinutes": 10,
-    "imageUrl": "https://i.pinimg.com/736x/1e/2b/6f/1e2b6f228f9c94d86be8961e734ce786.jpg"
-}
-
-###
-
-GET {{FocusTracker.Api_HostAddress}}/api/decoration/owned
-Content-Type: application/json
-Authorization: Bearer {{adminToken}}
-###
-
-GET {{FocusTracker.Api_HostAddress}}/api/decoration/1
+GET {{FocusTracker.Api_HostAddress}}/api/blueprint/owned
 Content-Type: application/json
 Authorization: Bearer {{adminToken}}
 
 ###
 
-PATCH {{FocusTracker.Api_HostAddress}}/api/decoration/{decorId:int}
+GET {{FocusTracker.Api_HostAddress}}/api/blueprint/{blueprintId:int}
+
+###
+
+PATCH {{FocusTracker.Api_HostAddress}}/api/blueprint/{blueprintId:int}
 Content-Type: application/json
 
 {
@@ -212,20 +179,54 @@ Content-Type: application/json
 
 ###
 
-PATCH {{FocusTracker.Api_HostAddress}}/api/decoration/{decorId:int}/place
+DELETE {{FocusTracker.Api_HostAddress}}/api/blueprint/{blueprintId:int}/remove
 
 ###
 
-PATCH {{FocusTracker.Api_HostAddress}}/api/decoration/{decorId:int}/remove
+@blueprintId=1
+POST {{FocusTracker.Api_HostAddress}}/api/blueprint/{{blueprintId}}/purchase
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
 
 ###
 
-@decorId=2
-POST {{FocusTracker.Api_HostAddress}}/api/decoration/{{decorId}}/purchase
+GET {{FocusTracker.Api_HostAddress}}/api/builtitem
 Content-Type: application/json
 Authorization: Bearer {{adminToken}}
 ###
 
-GET {{FocusTracker.Api_HostAddress}}/api/weather
+GET {{FocusTracker.Api_HostAddress}}/api/builtitem/1
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+###
 
+@itemId=1
+PATCH {{FocusTracker.Api_HostAddress}}/api/builtitem/{{itemId}}/place?itemId={{itemId}}
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+###
+
+GET {{FocusTracker.Api_HostAddress}}/api/blueprint
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+###
+
+POST {{FocusTracker.Api_HostAddress}}/api/blueprint
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "name": "Cute Cat",
+  "description": "Cat wearing a bow",
+  "priceInMinutes": 25
+  
+}
+
+###
+
+GET {{FocusTracker.Api_HostAddress}}/api/focussession/1006
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
 ###

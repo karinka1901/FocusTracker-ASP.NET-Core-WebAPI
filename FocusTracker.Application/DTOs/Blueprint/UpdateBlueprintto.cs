@@ -14,8 +14,6 @@ public class UpdateBlueprintto
     public string? Description { get; set; }
 
     [Range(1, int.MaxValue)]
-    public int? RequiredMinutes { get; set; }
+    public int? CostMinutes { get; set; }
 
-    [Url]
-    public string? ImageUrl { get; set; }
 }

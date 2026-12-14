@@ -9,10 +9,13 @@ namespace FocusTracker.Application.Contracts
         Task<Result<GetBlueprintDto>> GetBlueprintItemAsync(int blueprintId);
         Task<Result<IEnumerable<GetBlueprintDto>>> GetBlueprintsAsync();
         Task<Result<IEnumerable<GetUserBlueprintDto>>> GetUserBlueprintsAsync();
-        Task<Result<GetUserBlueprintDto>> PlaceBlueprintAsync(int blueprintId);
         Task<Result<GetUserBlueprintDto>> PurchaseBlueprintAsync(int blueprintId);
-        Task<Result<GetUserBlueprintDto>> RemoveBlueprintAsync(int blueprintId);
-        Task<Result<GetBlueprintDto>> CreateBlueprintsAsync(CreateBlueprintDto createDto);
-        Task<Result> UpdateBlueprintAsync(int blueprintId, JsonPatchDocument<UpdateBlueprintto> patchDoc);
+        Task<Result> DeleteUserBlueprintAsync(int blueprintId);
+
+        //Admin
+        Task<Result<GetBlueprintDto>> CreateBlueprintAdminAsync(CreateBlueprintDto createDto);
+        Task<Result> UpdateBlueprintAdminAsync(int blueprintId, JsonPatchDocument<UpdateBlueprintto> patchDoc);
+        Task<Result> DeleteBlueprintAdminAsync(int blueprintId);
+        Task<Result> DeleteUserBlueprintAdminAsync(string userId, int blueprintId);
     }
 }

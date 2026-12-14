@@ -2,8 +2,7 @@
 
 public record GetUserBlueprintDto(
     int Id,
-    int DecorationId,
+    int BlueprintId,
     string Name,
-    DateTime UnlockedAt,
-    bool IsPlaced
+    DateTime UnlockedAt
 );

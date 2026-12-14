@@ -19,7 +19,7 @@ public class UserProgressController(IUserProgressService userProgressService) : 
 
     [HttpPatch("add-minutes")]
     [Authorize(Roles = RoleNames.Admin)]
-    public async Task<ActionResult> AddMinutesAdmin (AdjustFocusMinutesDto dto)
+    public async Task<ActionResult> AddMinutesAdmin([FromBody] AdjustFocusMinutesDto dto)
     {
         var result = await userProgressService.AddFocusMinutesAsync(dto.Minutes);
         return ToActionResult(result);
@@ -27,7 +27,7 @@ public class UserProgressController(IUserProgressService userProgressService) : 
 
     [HttpPatch("deduct-minutes")]
     [Authorize(Roles = RoleNames.Admin)]
-    public async Task<ActionResult> DeductMinutesAdmin(AdjustFocusMinutesDto dto)
+    public async Task<ActionResult> DeductMinutesAdmin([FromBody]AdjustFocusMinutesDto dto)
     {
         var result = await userProgressService.SpendFocusMinutesAsync(dto.Minutes);
         return ToActionResult(result);

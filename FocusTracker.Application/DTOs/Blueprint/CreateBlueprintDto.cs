@@ -10,7 +10,5 @@ public class CreateBlueprintDto
     public string? Description { get; set; }
 
     [Range(1, int.MaxValue)]
-    public int RequiredMinutes { get; set; }
-
-    public string? ImageUrl { get; set; }
+    public int PriceInMinutes { get; set; }
 }

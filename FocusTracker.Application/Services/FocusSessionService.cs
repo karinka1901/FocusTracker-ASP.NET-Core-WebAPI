@@ -63,6 +63,15 @@ public class FocusSessionService(FocusTrackerDbContext context, IMapper mapper, 
             return Result<GetFocusSessionDto>.BadRequest(
                 new Error(ErrorCodes.BadRequest, "You already have an active focus session."));
 
+        if (createDto.BlueprintId.HasValue)
+        {
+            var ownsBlueprint = await context.UserBlueprints
+                .AnyAsync(ub => ub.BlueprintId == createDto.BlueprintId.Value && ub.UserId == userId);
+
+            if (!ownsBlueprint)
+                return Result<GetFocusSessionDto>.BadRequest(new Error(ErrorCodes.BadRequest, "You don't own this blueprint."));
+        }
+
         var session = mapper.Map<FocusSession>(createDto);
         session.UserId = userId;
         context.FocusSessions.Add(session);
@@ -89,22 +98,56 @@ public class FocusSessionService(FocusTrackerDbContext context, IMapper mapper, 
 
         session.EndedAt = DateTime.UtcNow;
         session.ActualDuration = session.EndedAt.Value - session.StartedAt;
+        
 
-        //Session completed fully
+        //End session calculations
         var plannedDuration = TimeSpan.FromMinutes(session.PlannedDurationMinutes);
         var allTasksCompleted = await taskService.AreTasksCompletedAsync();
         var earnedMinutes = (int)session.ActualDuration.Value.TotalMinutes;
 
+        bool isCompleted;
 
         if (session.ActualDuration >= plannedDuration || allTasksCompleted)
+        {
             session.Status = SessionStatusEnum.Completed;
+            session.EarnedMinutes = earnedMinutes;
+            isCompleted = true;
+            
+        }
         else
+        {
             session.Status = SessionStatusEnum.Abandoned;
+            session.EarnedMinutes = 0;
+            isCompleted = false;
+        }
+
+        var userBlueprint = await context.UserBlueprints
+                .FirstOrDefaultAsync(ub => ub.BlueprintId == session.BlueprintId && ub.UserId == userId);
+        if (userBlueprint is not null && session.BlueprintId.HasValue)
+        {
+            var builtItem = new BuiltItem
+            {
+                UserBLueprintId = userBlueprint.BlueprintId,
+                CompletedAt = DateTime.UtcNow,
+                ItemStatus = isCompleted ? ItemStatus.Completed : ItemStatus.Damaged,
+                IsPlaced = false
+            };
+
+            context.BuiltItems.Add(builtItem);
+        }
 
         await context.SaveChangesAsync();
 
         return Result.Success();
     }
 
+    #region HELPERS
 
+    private void SessionCompleted()
+    {
+
+    }
+
+
+    #endregion
 }

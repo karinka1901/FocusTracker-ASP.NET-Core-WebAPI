@@ -49,10 +49,9 @@ builder.Services.AddControllers().AddJsonOptions(options =>
 builder.Services.AddOpenApi();
 
 builder.Services.AddAutoMapper(cfg => { }, typeof(TaskItemMappingProfile).Assembly);
-builder.Services.AddAutoMapper(cfg => { }, typeof(FocusSessionMappingProfile).Assembly);
-builder.Services.AddAutoMapper(cfg => { }, typeof(TaskItemMappingProfile).Assembly);
-builder.Services.AddAutoMapper(cfg => { }, typeof(UserProgressMappingProfile).Assembly);
-builder.Services.AddAutoMapper(cfg => { }, typeof(DecorationMappingProfile).Assembly);
+//builder.Services.AddAutoMapper(cfg => { }, typeof(FocusSessionMappingProfile).Assembly);
+//builder.Services.AddAutoMapper(cfg => { }, typeof(UserProgressMappingProfile).Assembly);
+//builder.Services.AddAutoMapper(cfg => { }, typeof(BlueprrintMappingProfile).Assembly);
 
 
 #region register services
@@ -61,6 +60,7 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IFocusSessionService, FocusSessionService>();
 builder.Services.AddScoped<IUserProgressService, UserProgressService>();
 builder.Services.AddScoped<IBlueprintService, BlueprintService>();
+builder.Services.AddScoped<IBuiltItemService, BuiltItemService>();
 builder.Services.AddHttpClient<IWeatherService, WeatherService>();
 
 #endregion

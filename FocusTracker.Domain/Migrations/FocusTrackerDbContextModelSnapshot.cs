@@ -16,7 +16,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213131256_RenamedTables";
+    public override string LastMigrationId => "20261214125957_updateFocusSession";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -115,15 +115,11 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Description")
                     .HasColumnType("nvarchar(max)");
 
-                b.Property<string>("ImageUrl")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
-
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
-                b.Property<int>("RequiredMinutes")
+                b.Property<int>("PriceInMinutes")
                     .HasColumnType("int");
 
                 b.HasKey("Id");
@@ -169,6 +165,12 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
                 b.Property<TimeSpan?>("ActualDuration")
                     .HasColumnType("time");
 
+                b.Property<int?>("BlueprintId")
+                    .HasColumnType("int");
+
+                b.Property<int?>("BuiltItemId")
+                    .HasColumnType("int");
+
                 b.Property<int?>("EarnedMinutes")
                     .HasColumnType("int");
 
@@ -189,6 +191,10 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(450)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("BlueprintId");
+
+                b.HasIndex("BuiltItemId");
 
                 b.HasIndex("UserId");
 
@@ -238,10 +244,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
 
-                b.Property<int>("BlueprintsId")
-                    .HasColumnType("int");
-
-                b.Property<int>("DecorationId")
+                b.Property<int>("BlueprintId")
                     .HasColumnType("int");
 
                 b.Property<DateTime>("UnlockedAt")
@@ -253,10 +256,9 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.HasIndex("BlueprintsId");
+                b.HasIndex("BlueprintId");
 
-                b.HasIndex("UserId", "DecorationId")
-                    .IsUnique();
+                b.HasIndex("UserId");
 
                 b.ToTable("UserBlueprints");
             });
@@ -448,11 +450,23 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("FocusTracker.Domain.Data.FocusSession", b =>
             {
+                b.HasOne("FocusTracker.Domain.Data.Blueprint", "Blueprint")
+                    .WithMany()
+                    .HasForeignKey("BlueprintId");
+
+                b.HasOne("FocusTracker.Domain.Data.BuiltItem", "BuiltItem")
+                    .WithMany()
+                    .HasForeignKey("BuiltItemId");
+
                 b.HasOne("FocusTracker.Domain.Data.ApplicationUser", "User")
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+
+                b.Navigation("Blueprint");
+
+                b.Navigation("BuiltItem");
 
                 b.Navigation("User");
             });
@@ -472,7 +486,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
             {
                 b.HasOne("FocusTracker.Domain.Data.Blueprint", "Blueprints")
                     .WithMany()
-                    .HasForeignKey("BlueprintsId")
+                    .HasForeignKey("BlueprintId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 

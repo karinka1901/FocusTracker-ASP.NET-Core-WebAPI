@@ -41,7 +41,7 @@ public class FocusSessionController(IFocusSessionService focusSessionService) : 
 
 
     [HttpDelete]
-    public async Task<ActionResult> DeleteTask()
+    public async Task<ActionResult> DeleteSession()
     {
         var result = await focusSessionService.EndSessionAsync();
         return ToActionResult(result);

@@ -7,5 +7,6 @@ public record GetFocusSessionsDto(
     //int? TaskItemId,
     int PlannedDurationMinutes,
     TimeSpan? ActualDuration,
-    SessionStatusEnum Status
+    SessionStatusEnum Status,
+    int? EarnedMinutes
 );
