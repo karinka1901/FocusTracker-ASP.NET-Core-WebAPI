@@ -83,6 +83,8 @@ public class TaskItemService(FocusTrackerDbContext context, IMapper mapper, IUse
 
         task.Title = updateTaskDto.Title;
         task.Description = updateTaskDto.Description;
+        task.Status = updateTaskDto.Status;
+        task.UpdatedAt = DateTime.UtcNow;
 
         await context.SaveChangesAsync();
 
