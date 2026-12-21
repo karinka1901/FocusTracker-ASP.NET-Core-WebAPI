@@ -15,13 +15,6 @@ Content-Type: application/json
 
 ###
 
-GET {{FocusTracker.Api_HostAddress}}/api/taskitems/{{userId}}/tasks
-Authorization: Bearer {{userToken}}
-###
-
-GET {{FocusTracker.Api_HostAddress}}/api/taskitems/{{userId}}/{{taskId}}
-
-###
 
 POST {{FocusTracker.Api_HostAddress}}/api/auth/register
 Content-Type: application/json
@@ -36,19 +29,31 @@ POST {{FocusTracker.Api_HostAddress}}/api/auth/login
 Content-Type: application/json
 
 {
-  "email": "",
-  "password": ""
+  "email": "@",
+  "password": "@"
 }
 
 ###
 
 GET {{FocusTracker.Api_HostAddress}}/api/taskitems/tasks
-Authorization: Bearer {{userToken}}
+Authorization: Bearer {{adminToken}}
 ###
+###
+@taskId = 3008
+GET {{FocusTracker.Api_HostAddress}}/api/taskitems/7017
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
 ###
 
-GET {{FocusTracker.Api_HostAddress}}/api/taskitems/{{taskId}}
-Authorization: Bearer {{userToken}}
+
+###
+PATCH {{FocusTracker.Api_HostAddress}}/api/TaskItems/7024/status
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "status": "ToDo"
+}
 ###
 
 POST {{FocusTracker.Api_HostAddress}}/api/TaskItems
@@ -56,10 +61,37 @@ Content-Type: application/json
 Authorization: Bearer {{adminToken}}
 
 {
-  "title": "NEW TASK",
-  "description": "New task2"
+  "title": "Backend Task 2",
+  "description": "New task"
 }
 
+###
+
+
+###
+
+PATCH {{FocusTracker.Api_HostAddress}}/api/TaskItems/7034/sortOrder
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "sortOrder": 1
+}
+
+###
+
+PATCH {{FocusTracker.Api_HostAddress}}/api/taskitems/3012/sortOrder
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "sortOrder": 3
+}
+###
+@taskId = 3010
+DELETE {{FocusTracker.Api_HostAddress}}/api/TaskItems/{{taskId}}
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
 
 ###
 
@@ -94,15 +126,6 @@ Authorization: Bearer {{adminToken}}
 DELETE {{FocusTracker.Api_HostAddress}}/api/focussession
 Content-Type: application/json
 Authorization: Bearer {{adminToken}}
-
-###
-PATCH {{FocusTracker.Api_HostAddress}}/api/TaskItems/2003/status
-Content-Type: application/json
-Authorization: Bearer {{adminToken}}
-
-{
-  "status": "InProgress"
-}
 
 ###
 
@@ -230,3 +253,7 @@ GET {{FocusTracker.Api_HostAddress}}/api/focussession/1006
 Content-Type: application/json
 Authorization: Bearer {{adminToken}}
 ###
+
+
+
+

@@ -16,4 +16,6 @@ public class TaskItem
     public DateTime? UpdatedAt { get; set; }
 
     public TaskStatusEnum Status { get; set; } = TaskStatusEnum.ToDo;
+
+    public int SortOrder { get; set; }
 }

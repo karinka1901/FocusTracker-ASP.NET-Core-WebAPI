@@ -56,5 +56,12 @@ namespace FocusTracker.Api.Controllers
             return ToActionResult(result);
         }
 
+        [HttpPatch("{taskId:int}/sortOrder")]
+        public async Task<ActionResult> UpdateTaskOrder([FromRoute] int taskId, [FromBody] UpdateTaksOrderDto dto)
+        {
+            var result = await taskItemService.UpdateTaskOrderAsync(taskId, dto);
+            return ToActionResult(result);
+        }
+
     }
 }

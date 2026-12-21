@@ -6,4 +6,5 @@ public class UpdateTaskDto : CreateTaskDto
 {
     [Required]
     public int Id { get; set; }
+    public int SortOrder { get; set; }
 }

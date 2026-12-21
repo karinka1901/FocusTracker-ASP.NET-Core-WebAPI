@@ -5,5 +5,9 @@ namespace FocusTracker.Application.DTOs.TaskItem;
 public record GetTasksDto(
     int Id,
     string Title,
-    TaskStatusEnum Status
+    string? Description,
+    DateTime CreatedAt,
+    DateTime? UpdatedAt,
+    TaskStatusEnum Status,
+    int SortOrder
 );

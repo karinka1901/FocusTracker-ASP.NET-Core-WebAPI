@@ -7,5 +7,7 @@ public record GetTaskDto(
     string Title,
     string? Description,
     DateTime CreatedAt,
-    TaskStatusEnum Status
+    DateTime? UpdatedAt,
+    TaskStatusEnum Status,
+    int SortOrder
 );

@@ -12,4 +12,5 @@ public interface ITaskItemService
     Task<bool> AreTasksCompletedAsync();
     Task<Result> UpdateTaskAsync(int taskId, UpdateTaskDto updateTaskDto);
     Task<Result> UpdateTaskStatusAsync(int taskId, UpdateTaskStatusDto updateTaskDto);
+    Task<Result> UpdateTaskOrderAsync(int taskId, UpdateTaksOrderDto updateTaskDto);
 }
