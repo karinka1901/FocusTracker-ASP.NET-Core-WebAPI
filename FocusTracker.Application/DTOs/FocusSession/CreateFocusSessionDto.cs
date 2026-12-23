@@ -9,6 +9,7 @@ public class CreateFocusSessionDto
     [Range(1, 180)]
     public int PlannedDurationMinutes { get; set; }
     public int? BlueprintId { get; set; }
+    public string? TabId { get; set; }
 
     //public int? TaskItemId { get; set; }
 

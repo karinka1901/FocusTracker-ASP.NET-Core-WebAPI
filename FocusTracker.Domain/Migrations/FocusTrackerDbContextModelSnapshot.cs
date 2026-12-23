@@ -16,7 +16,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261218031653_newSortingFilter";
+    public override string LastMigrationId => "20261223060557_FocusSessionCleanup";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -185,6 +185,9 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<int>("Status")
                     .HasColumnType("int");
+
+                b.Property<string>("TabId")
+                    .HasColumnType("nvarchar(max)");
 
                 b.Property<string>("UserId")
                     .IsRequired()

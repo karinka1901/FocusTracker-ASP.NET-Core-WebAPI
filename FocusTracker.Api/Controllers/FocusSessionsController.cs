@@ -1,5 +1,6 @@
 ﻿using FocusTracker.Application.Contracts;
 using FocusTracker.Application.DTOs.FocusSession;
+using FocusTracker.Common.Results;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,6 +10,14 @@ namespace FocusTracker.Api.Controllers;
 [ApiController]
 public class FocusSessionController(IFocusSessionService focusSessionService) : BaseApiController
 {
+
+    [HttpGet("active-session")]
+    public async Task<ActionResult<GetFocusSessionDto>> GetActiveSessiionc([FromQuery] string tabId)
+    {
+        var result = await focusSessionService.GetActiveSessiionAsync(tabId);
+        return ToActionResult(result);
+    }
+
     [HttpGet]
     public async Task<ActionResult<IEnumerable<GetFocusSessionsDto>>> GetFocusSessions()
     {
@@ -40,10 +49,31 @@ public class FocusSessionController(IFocusSessionService focusSessionService) : 
     }
 
 
-    [HttpDelete]
+    [HttpDelete("end-session")]
     public async Task<ActionResult> DeleteSession()
     {
         var result = await focusSessionService.EndSessionAsync();
+        return ToActionResult(result);
+    }
+
+    [HttpDelete("abandon-session")]
+    public async Task<ActionResult<GetFocusSessionDto>> AbandonSession()
+    {
+        var result = await focusSessionService.AbandonSessionAsync();
+        return ToActionResult(result);
+    }
+
+    [HttpDelete("complete-session")]
+    public async Task<ActionResult<GetFocusSessionDto>> CompleteSession()
+    {
+        var result = await focusSessionService.CompleteSessionAsync();
+        return ToActionResult(result);
+    }
+
+    [HttpDelete("tab-closed")]
+    public async Task<ActionResult> AbandonSessionOnTabClose([FromQuery] string tabId)
+    {
+        var result = await focusSessionService.AbandonSessionOnTabCloseAsync(tabId);
         return ToActionResult(result);
     }
 

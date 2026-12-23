@@ -23,4 +23,7 @@ public class FocusSession
 
     public int? EarnedMinutes { get; set; }
 
+    public string? TabId { get; set; }
+
+
 }
