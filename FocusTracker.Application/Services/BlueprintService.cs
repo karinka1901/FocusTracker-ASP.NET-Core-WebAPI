@@ -54,6 +54,22 @@ public class BlueprintService(FocusTrackerDbContext context, IUserService userSe
 
         return Result<IEnumerable<GetUserBlueprintDto>>.Success(userBlueprints);
     }
+    public async Task<Result<GetUserBlueprintDto>> GetUserBlueprintAsync(int blueprintId)
+    {
+        var userId = userService.UserId;
+        if (string.IsNullOrWhiteSpace(userId))
+            return Result<GetUserBlueprintDto>.Failure(
+                new Error(ErrorCodes.Validation, "User is not authenticated."));
+
+        var userBlueprint = await context.UserBlueprints
+            .Where(b => b.UserId == userId && b.Id == blueprintId)
+            .ProjectTo<GetUserBlueprintDto>(mapper.ConfigurationProvider)
+            .FirstOrDefaultAsync();
+
+        if(userBlueprint is null) return Result<GetUserBlueprintDto>.Failure(new Error(ErrorCodes.NotFound, $"Blueprint withid {blueprintId} doesnt exist."));
+
+        return Result<GetUserBlueprintDto>.Success(userBlueprint);
+    }
 
     public async Task<Result<GetUserBlueprintDto>> PurchaseBlueprintAsync(int blueprintId)
     {

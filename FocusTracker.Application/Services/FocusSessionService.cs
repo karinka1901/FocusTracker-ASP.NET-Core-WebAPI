@@ -267,6 +267,11 @@ public class FocusSessionService(FocusTrackerDbContext context, IMapper mapper, 
         user.FocusMinutes += earnedMinutes;
         user.TotalFocusMinutes += earnedMinutes;
 
+        Console.BackgroundColor = ConsoleColor.Blue;
+        Console.WriteLine($"SEarned minutes: {earnedMinutes} ");
+        Console.WriteLine($"SEarned minutes: {user.FocusMinutes} ");
+        Console.ResetColor();
+
         Console.BackgroundColor = ConsoleColor.DarkCyan;
         Console.WriteLine($"Session completed: {session.Status} ");
         Console.ResetColor();

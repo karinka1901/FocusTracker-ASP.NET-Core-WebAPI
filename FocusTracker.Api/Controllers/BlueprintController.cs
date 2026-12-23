@@ -1,6 +1,7 @@
 ﻿using FocusTracker.Application.Contracts;
 using FocusTracker.Application.DTOs.Blueprint;
 using FocusTracker.Common.Constants;
+using FocusTracker.Domain.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 using Microsoft.AspNetCore.Mvc;
@@ -33,6 +34,13 @@ public class BlueprintController(IBlueprintService blueprintService) : BaseApiCo
         return ToActionResult(result);
     }
 
+    [HttpGet("owned/{blueprintId:int}")]
+    public async Task<ActionResult<GetUserBlueprintDto>> GetUserBlueprint([FromRoute] int blueprintId)
+    {
+        var result = await blueprintService.GetUserBlueprintAsync(blueprintId);
+        return ToActionResult(result);
+    }
+
     [HttpPost("{blueprintId}/purchase")]
     public async Task<ActionResult<GetUserBlueprintDto>> PostPurchaseBlueprint([FromRoute] int blueprintId)
     {
@@ -53,7 +61,7 @@ public class BlueprintController(IBlueprintService blueprintService) : BaseApiCo
         return ToActionResult(result);
     }
 
-    [HttpPost]
+    [HttpPost("create")]
     [Authorize(Roles = RoleNames.Admin)]
     public async Task<ActionResult<GetBlueprintDto>> PostBlueprint([FromBody] CreateBlueprintDto dto)
     {
