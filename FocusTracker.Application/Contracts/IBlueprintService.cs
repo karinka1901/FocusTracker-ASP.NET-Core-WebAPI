@@ -15,7 +15,7 @@ namespace FocusTracker.Application.Contracts
 
         //Admin
         Task<Result<GetBlueprintDto>> CreateBlueprintAdminAsync(CreateBlueprintDto createDto);
-        Task<Result> UpdateBlueprintAdminAsync(int blueprintId, JsonPatchDocument<UpdateBlueprintto> patchDoc);
+        Task<Result> UpdateBlueprintAdminAsync(int blueprintId, JsonPatchDocument<UpdateBlueprintDto> patchDoc);
         Task<Result> DeleteBlueprintAdminAsync(int blueprintId);
         Task<Result> DeleteUserBlueprintAdminAsync(string userId, int blueprintId);
     }

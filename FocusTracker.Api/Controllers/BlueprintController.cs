@@ -79,7 +79,7 @@ public class BlueprintController(IBlueprintService blueprintService) : BaseApiCo
 
     [HttpPatch("{blueprintId:int}")]
     [Authorize(Roles = RoleNames.Admin)]
-    public async Task<ActionResult> PatchBlueprint([FromRoute] int blueprintId, [FromBody] JsonPatchDocument<UpdateBlueprintto> patchDoc)
+    public async Task<ActionResult> PatchBlueprint([FromRoute] int blueprintId, [FromBody] JsonPatchDocument<UpdateBlueprintDto> patchDoc)
     {
         var result = await blueprintService.UpdateBlueprintAdminAsync(blueprintId, patchDoc);
 

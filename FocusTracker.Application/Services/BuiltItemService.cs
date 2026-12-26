@@ -132,4 +132,25 @@ public class BuiltItemService(FocusTrackerDbContext context, IUserService userSe
 
         return Result.Success();
     }
+
+    public async Task<Result> DeleteBuiltItemByAsync(int itemId)
+    {
+        var userId = userService.UserId;
+        if (string.IsNullOrWhiteSpace(userId))
+            return Result.Failure(
+                new Error(ErrorCodes.Validation, "User is not authenticated."));
+
+        var builtItem = await context.BuiltItems
+            .Where(b => b.UserBlueprint.UserId == userId && b.Id == itemId)
+            .FirstOrDefaultAsync();
+
+        if (builtItem is null)
+            return Result.Failure(
+                new Error(ErrorCodes.NotFound, "Built item not found."));
+
+        context.BuiltItems.Remove(builtItem);
+        await context.SaveChangesAsync();
+
+        return Result.Success();
+    }
 }

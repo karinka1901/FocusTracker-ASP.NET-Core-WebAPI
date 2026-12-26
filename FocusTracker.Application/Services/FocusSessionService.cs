@@ -90,7 +90,7 @@ public class FocusSessionService(FocusTrackerDbContext context, IMapper mapper, 
             {
                 var builtItem = new BuiltItem
                 {
-                    UserBLueprintId = userBlueprint.BlueprintId,
+                    UserBlueprintId = userBlueprint.Id,
                     CompletedAt = DateTime.UtcNow,
                     ItemStatus = ItemStatus.Damaged,
                     IsPlaced = false
@@ -136,6 +136,10 @@ public class FocusSessionService(FocusTrackerDbContext context, IMapper mapper, 
 
             if (!ownsBlueprint)
                 return Result<GetFocusSessionDto>.BadRequest(new Error(ErrorCodes.BadRequest, "You don't own this blueprint."));
+
+            Console.BackgroundColor = ConsoleColor.Magenta;
+            Console.WriteLine("Blueprint selected", createDto.BlueprintId);
+            Console.ResetColor();
         }
 
         var session = mapper.Map<FocusSession>(createDto);
@@ -214,7 +218,7 @@ public class FocusSessionService(FocusTrackerDbContext context, IMapper mapper, 
         {
             var builtItem = new BuiltItem
             {
-                UserBLueprintId = userBlueprint.BlueprintId,
+                UserBlueprintId = userBlueprint.Id,
                 CompletedAt = DateTime.UtcNow,
                 ItemStatus = isCompleted ? ItemStatus.Completed : ItemStatus.Damaged,
                 IsPlaced = false
@@ -283,7 +287,7 @@ public class FocusSessionService(FocusTrackerDbContext context, IMapper mapper, 
         {
             var builtItem = new BuiltItem
             {
-                UserBLueprintId = userBlueprint.BlueprintId,
+                UserBlueprintId = userBlueprint.Id,
                 CompletedAt = DateTime.UtcNow,
                 ItemStatus = ItemStatus.Completed,
                 IsPlaced = false
@@ -338,7 +342,7 @@ public class FocusSessionService(FocusTrackerDbContext context, IMapper mapper, 
         {
             var builtItem = new BuiltItem
             {
-                UserBLueprintId = userBlueprint.BlueprintId,
+                UserBlueprintId = userBlueprint.Id,
                 CompletedAt = DateTime.UtcNow,
                 ItemStatus = ItemStatus.Damaged,
                 IsPlaced = false
@@ -383,7 +387,7 @@ public class FocusSessionService(FocusTrackerDbContext context, IMapper mapper, 
         {
             var builtItem = new BuiltItem
             {
-                UserBLueprintId = userBlueprint.BlueprintId,
+                UserBlueprintId = userBlueprint.Id,
                 CompletedAt = DateTime.UtcNow,
                 ItemStatus = ItemStatus.Damaged,
                 IsPlaced = false

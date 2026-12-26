@@ -2,7 +2,7 @@
 
 namespace FocusTracker.Application.DTOs.Blueprint;
 
-public class UpdateBlueprintto
+public class UpdateBlueprintDto
 {
     public int Id { get; set; }
 
@@ -14,6 +14,6 @@ public class UpdateBlueprintto
     public string? Description { get; set; }
 
     [Range(1, int.MaxValue)]
-    public int? CostMinutes { get; set; }
+    public int? PriceInMinutes { get; set; }
 
 }

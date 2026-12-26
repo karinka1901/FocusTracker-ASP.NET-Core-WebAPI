@@ -10,5 +10,6 @@ namespace FocusTracker.Application.Contracts
         Task<Result<IEnumerable<GetBuiltItemDto>>> GetBuiltItemsAsync();
         Task<Result> PlaceBuiltItemAsync(int itemId);
         Task<Result> RemoveBuiltItemAsync(int itemId);
+        Task<Result> DeleteBuiltItemByAsync(int itemId);
     }
 }

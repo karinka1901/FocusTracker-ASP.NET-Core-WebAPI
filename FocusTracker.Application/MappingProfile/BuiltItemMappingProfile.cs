@@ -8,11 +8,11 @@ namespace FocusTracker.Application.MappingProfile;
         public BuiltItemMappingProfile()
         {
             CreateMap<CreateBuiltItemDto, BuiltItem>()
-                .ForMember(dest => dest.UserBLueprintId, opt => opt.Ignore());
+                .ForMember(dest => dest.UserBlueprintId, opt => opt.Ignore());
 
             CreateMap<BuiltItem, GetBuiltItemDto>()
                 .ForMember(dest => dest.UserBlueprintId,
-                    opt => opt.MapFrom(src => src.UserBLueprintId))
+                    opt => opt.MapFrom(src => src.UserBlueprintId))
                 .ForMember(dest => dest.BlueprintName,
                     opt => opt.MapFrom(src => src.UserBlueprint!.Blueprints.Name));
         }

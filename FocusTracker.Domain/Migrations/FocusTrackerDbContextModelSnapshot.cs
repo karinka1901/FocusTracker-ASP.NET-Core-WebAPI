@@ -16,7 +16,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261223060557_FocusSessionCleanup";
+    public override string LastMigrationId => "20261226134849_BuiltItemTypoFix";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -144,12 +144,12 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("ItemStatus")
                     .HasColumnType("int");
 
-                b.Property<int>("UserBLueprintId")
+                b.Property<int>("UserBlueprintId")
                     .HasColumnType("int");
 
                 b.HasKey("Id");
 
-                b.HasIndex("UserBLueprintId");
+                b.HasIndex("UserBlueprintId");
 
                 b.ToTable("BuiltItems");
             });
@@ -447,7 +447,7 @@ partial class FocusTrackerDbContextModelSnapshot : ModelSnapshot
             {
                 b.HasOne("FocusTracker.Domain.Data.UserBlueprint", "UserBlueprint")
                     .WithMany()
-                    .HasForeignKey("UserBLueprintId")
+                    .HasForeignKey("UserBlueprintId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 

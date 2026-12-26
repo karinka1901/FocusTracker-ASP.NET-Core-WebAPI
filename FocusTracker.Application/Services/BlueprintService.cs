@@ -62,7 +62,7 @@ public class BlueprintService(FocusTrackerDbContext context, IUserService userSe
                 new Error(ErrorCodes.Validation, "User is not authenticated."));
 
         var userBlueprint = await context.UserBlueprints
-            .Where(b => b.UserId == userId && b.Id == blueprintId)
+            .Where(b => b.UserId == userId && b.BlueprintId == blueprintId)
             .ProjectTo<GetUserBlueprintDto>(mapper.ConfigurationProvider)
             .FirstOrDefaultAsync();
 
@@ -162,7 +162,7 @@ public class BlueprintService(FocusTrackerDbContext context, IUserService userSe
         return Result<GetBlueprintDto>.Success(dto);
     }
 
-    public async Task<Result> UpdateBlueprintAdminAsync(int blueprintId, JsonPatchDocument<UpdateBlueprintto> patchDoc)
+    public async Task<Result> UpdateBlueprintAdminAsync(int blueprintId, JsonPatchDocument<UpdateBlueprintDto> patchDoc)
     {
         //Find blueprint
         var blueprint = await context.Blueprints
@@ -177,7 +177,7 @@ public class BlueprintService(FocusTrackerDbContext context, IUserService userSe
                 new Error(ErrorCodes.Validation, "Patch document cannot be empty."));
         
         //Map entity to DTO
-        var blueprintDto = mapper.Map<UpdateBlueprintto>(blueprint);
+        var blueprintDto = mapper.Map<UpdateBlueprintDto>(blueprint);
 
         //Apply patch
         patchDoc.ApplyTo(blueprintDto);

@@ -22,8 +22,8 @@ public class BlueprrintMappingProfile : Profile
             CreateMap<CreateBlueprintDto, Blueprint>()
                     .ForMember(dest => dest.Id, opt => opt.Ignore());
 
-            CreateMap<Blueprint, UpdateBlueprintto>();
-            CreateMap<UpdateBlueprintto, Blueprint>()
+            CreateMap<Blueprint, UpdateBlueprintDto>();
+            CreateMap<UpdateBlueprintDto, Blueprint>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore());
         }
     }

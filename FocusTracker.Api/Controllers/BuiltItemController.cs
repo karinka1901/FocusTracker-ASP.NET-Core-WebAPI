@@ -53,4 +53,11 @@ public class BuiltItemController(IBuiltItemService itemService) : BaseApiControl
         var result = await itemService.RemoveBuiltItemAsync(itemId);
         return ToActionResult(result);
     }
+
+    [HttpDelete("{itemId:int}/delete")]
+    public async Task<ActionResult> DeleteBuiltItemByAsync(int itemId)
+    {
+        var result = await itemService.DeleteBuiltItemByAsync(itemId);
+        return ToActionResult(result);
+    }
 }

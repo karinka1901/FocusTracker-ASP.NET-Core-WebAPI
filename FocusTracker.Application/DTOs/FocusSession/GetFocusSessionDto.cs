@@ -11,7 +11,8 @@ public record GetFocusSessionDto(
     int PlannedDurationMinutes,
     TimeSpan? ActualDuration,
     SessionStatusEnum Status,
-    int? EarnedMinutes
+    int? EarnedMinutes,
+    int? BlueprintId
 );
 
 //public class GetFocusSessionDto
